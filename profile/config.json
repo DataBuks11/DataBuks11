@@ -1,1 +1,37 @@
-{"about":["AI & software studio — Nagpur, India","Led by Piyush Junghare, Technical Lead","25+ projects delivered for real clients","End to end: product, engineering, deployment"],"links":[{"label":"databuks.org","url":"https://www.databuks.org/home"},{"label":"LinkedIn","url":"https://www.linkedin.com/in/piyush-junghare-252b74312"}],"location":"Nagpur, India","name":"DataBuks","projectsDelivered":25,"services":[{"sub":"LLM products & workflows","title":"AI Agents"},{"sub":"Hindi · Hinglish · English","title":"Voice AI"},{"sub":"FastAPI · Node · webhooks","title":"Backend & APIs"},{"sub":"pgvector & embeddings","title":"Semantic Search"},{"sub":"React · Next.js · SaaS","title":"Web Products"},{"sub":"WhatsApp · social · email","title":"Automation"}],"stack":["TypeScript","Python","React","Next.js","FastAPI","Node.js","PostgreSQL","Supabase","Docker"],"tagline":"Building AI, software & automation solutions for modern businesses","username":"DataBuks11"}
+{
+  "name": "DataBuks",
+  "username": "DataBuks11",
+  "tagline": "Building AI, software & automation solutions for modern businesses",
+  "projectsDelivered": 25,
+  "yearsExperience": "1+",
+  "about": [
+    "AI & software studio",
+    "25+ projects delivered for real clients",
+    "AI-native infrastructure, built for production",
+    "End to end: product, engineering, deployment"
+  ],
+  "services": [
+    { "title": "AI Orchestration Layer", "sub": "multi-model routing & tools" },
+    { "title": "RAG Pipelines", "sub": "retrieval & grounding" },
+    { "title": "Industry-Ready Automations", "sub": "workflows that run in production" },
+    { "title": "Conceptual Products", "sub": "from idea to working product" },
+    { "title": "Web & Mobile Products", "sub": "products people actually use" },
+    { "title": "JEPA", "sub": "joint-embedding world models" },
+    { "title": "Anti-Hallucination Architecture", "sub": "guardrails & verification" },
+    { "title": "AI Agents", "sub": "LLM products & workflows" },
+    { "title": "Voice AI", "sub": "Hindi · Hinglish · English" }
+  ],
+  "stack": [
+    "Multiple Languages",
+    "Multiple Frameworks",
+    "LLM APIs",
+    "APIs & Integrations",
+    "Cloud & Docker",
+    "Databases & Vector Search"
+  ],
+  "footerNote": "Led by Piyush Junghare, Technical Lead",
+  "links": [
+    { "label": "databuks.org", "url": "https://www.databuks.org/home" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/piyush-junghare-252b74312" }
+  ]
+}

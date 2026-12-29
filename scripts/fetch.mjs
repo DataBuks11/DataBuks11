@@ -1,6 +1,6 @@
 // Fetches public GitHub numbers for the profile cards.
 // Uses GITHUB_TOKEN when present (the workflow provides one);
-// falls back to sample data so the build never breaks.
+// falls back to existing data so the build never breaks.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,14 +18,7 @@ async function get(path) {
 
 try {
   const user = await get(`/users/${config.username}`);
-  let stars = 0;
-  for (let page = 1; page <= 10; page++) {
-    const repos = await get(`/users/${config.username}/repos?per_page=100&page=${page}&type=owner`);
-    if (!repos.length) break;
-    stars += repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-    if (repos.length < 100) break;
-  }
-  const data = { publicRepos: user.public_repos, followers: user.followers, stars, sample: false };
+  const data = { publicRepos: user.public_repos, sample: false };
   writeFileSync(join(root, 'profile/data.json'), JSON.stringify(data) + '\n');
   console.log('data.json updated', data);
 } catch (err) {
@@ -33,6 +26,6 @@ try {
   try { readFileSync(join(root, 'profile/data.json'), 'utf8'); }
   catch {
     writeFileSync(join(root, 'profile/data.json'),
-      JSON.stringify({ publicRepos: 0, followers: 0, stars: 0, sample: true }) + '\n');
+      JSON.stringify({ publicRepos: 0, sample: true }) + '\n');
   }
 }

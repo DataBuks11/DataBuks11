@@ -1,4 +1,4 @@
-// Renders the profile cards as animated SVG files (light + dark).
+// Renders the profile cards as animated SVG files (dark theme).
 // Everything is drawn from squares, like a contribution graph.
 // Animation lives inside the SVG (SMIL), so it works in a README.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -8,15 +8,13 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(readFileSync(join(root, 'profile/config.json'), 'utf8'));
 const logo = JSON.parse(readFileSync(join(root, 'profile/logo-grid.json'), 'utf8'));
-let data = { publicRepos: 0, followers: 0, stars: 0, sample: true };
+let data = { publicRepos: 0, sample: true };
 try { data = JSON.parse(readFileSync(join(root, 'profile/data.json'), 'utf8')); } catch {}
 
 const W = 840;
 const THEMES = {
   dark:  { bg: '#0d1117', border: '#30363d', text: '#e6edf3', muted: '#8b949e',
-           ramp: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] },
-  light: { bg: '#ffffff', border: '#d0d7de', text: '#1f2328', muted: '#59636e',
-           ramp: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'] },
+           ramp: ['#161b22', '#5a0f14', '#991b1b', '#dc2626', '#f87171'] },
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
@@ -69,7 +67,7 @@ function header(t) {
   });
   const ty = oy + gh + 38;
   body += fade(1.0, `<text x="${W / 2}" y="${ty}" text-anchor="middle" font-family="${FONT}" font-size="16" fill="${t.muted}">${esc(config.tagline)}</text>`);
-  body += fade(1.2, `<text x="${W / 2}" y="${ty + 26}" text-anchor="middle" font-family="${FONT}" font-size="13" fill="${t.ramp[3]}">${esc(config.location)} · ${config.projectsDelivered}+ projects delivered</text>`);
+  body += fade(1.2, `<text x="${W / 2}" y="${ty + 26}" text-anchor="middle" font-family="${FONT}" font-size="13" fill="${t.ramp[4]}">${config.projectsDelivered}+ projects delivered</text>`);
   return card(t, ty + 52, body, `${config.name} — ${config.tagline}`);
 }
 
@@ -108,7 +106,7 @@ function services(t) {
     }
     body += fade(0.25 + i * 0.15,
       `<rect x="${cx}" y="${cy}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${t.border}"/>${pattern}` +
-      `<text x="${cx + 16}" y="${cy + bh - 30}" font-family="${FONT}" font-size="16" font-weight="bold" fill="${t.text}">${esc(svc.title)}</text>` +
+      `<text x="${cx + 16}" y="${cy + bh - 30}" font-family="${FONT}" font-size="${svc.title.length > 24 ? 13 : svc.title.length > 19 ? 14.5 : 16}" font-weight="bold" fill="${t.text}">${esc(svc.title)}</text>` +
       `<text x="${cx + 16}" y="${cy + bh - 11}" font-family="${FONT}" font-size="12" fill="${t.muted}">${esc(svc.sub)}</text>`);
   });
   const rows = Math.ceil(config.services.length / cols);
@@ -120,9 +118,9 @@ function stats(t) {
   let body = title(t, 'stats');
   const items = [
     { value: `${config.projectsDelivered}+`, num: config.projectsDelivered, label: 'projects delivered' },
+    { value: config.yearsExperience, num: 6, label: 'years of experience' },
+    { value: 'AI', num: 18, label: 'native infrastructure' },
     { value: String(data.publicRepos), num: data.publicRepos, label: 'public repos' },
-    { value: String(data.followers), num: data.followers, label: 'followers' },
-    { value: String(data.stars), num: data.stars, label: 'stars' },
   ];
   const maxNum = Math.max(...items.map((i) => i.num), 1);
   const baseY = 216, colW = (W - 56) / items.length;
@@ -140,16 +138,13 @@ function stats(t) {
       `<text x="${cx}" y="${baseY - levels * 15 - 14}" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="bold" fill="${t.text}">${esc(item.value)}</text>` +
       `<text x="${cx}" y="${baseY + 26}" text-anchor="middle" font-family="${FONT}" font-size="13" fill="${t.muted}">${esc(item.label)}</text>`);
   });
-  if (data.sample) {
-    body += `<text x="${W - 28}" y="42" text-anchor="end" font-family="${FONT}" font-size="12" fill="${t.muted}">sample data</text>`;
-  }
   return card(t, baseY + 52, body, 'DataBuks stats');
 }
 
 // ---------- Tech stack blocks ----------
 function stack(t) {
   let body = title(t, 'tech stack');
-  const perRow = 5, bw = (W - 56 - (perRow - 1) * 14) / perRow, bh = 64, x0 = 28, y0 = 66;
+  const perRow = 3, bw = (W - 56 - (perRow - 1) * 14) / perRow, bh = 64, x0 = 28, y0 = 66;
   config.stack.forEach((name, i) => {
     const cx = x0 + (i % perRow) * (bw + 14), cy = y0 + Math.floor(i / perRow) * (bh + 14);
     let dots = '';
@@ -159,7 +154,7 @@ function stack(t) {
     }
     body += fade(0.2 + i * 0.1,
       `<rect x="${cx}" y="${cy}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${t.border}"/>${dots}` +
-      `<text x="${cx + 14}" y="${cy + bh - 14}" font-family="${FONT}" font-size="15" font-weight="bold" fill="${t.text}">${esc(name)}</text>`);
+      `<text x="${cx + 14}" y="${cy + bh - 14}" font-family="${FONT}" font-size="${name.length > 22 ? 13.5 : 15}" font-weight="bold" fill="${t.text}">${esc(name)}</text>`);
   });
   const rows = Math.ceil(config.stack.length / perRow);
   return card(t, y0 + rows * bh + (rows - 1) * 14 + 28, body, 'Tech stack');
@@ -169,7 +164,7 @@ function stack(t) {
 function footer(t) {
   let body = '';
   const links = config.links.map((l) => l.label).join('   ·   ');
-  body += fade(0.2, `<text x="${W / 2}" y="44" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="bold" fill="${t.ramp[3]}">${esc(links)}</text>`);
+  body += fade(0.2, `<text x="${W / 2}" y="44" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="bold" fill="${t.ramp[4]}">${esc(links)}</text>`);
   body += fade(0.45, `<text x="28" y="86" font-family="${FONT}" font-size="14" fill="${t.muted}">$ git push origin main</text>`);
   // progress bar of squares
   const n = 36, bw = (W - 56 - (n - 1) * 4) / n;
@@ -180,6 +175,7 @@ function footer(t) {
   }
   body += bar;
   body += fade(2.4, `<text x="28" y="140" font-family="${FONT}" font-size="14" fill="${t.text}">Everything up-to-date</text>`);
+  body += fade(2.6, `<text x="${W - 28}" y="140" text-anchor="end" font-family="${FONT}" font-size="11" fill="${t.muted}">${esc(config.footerNote)}</text>`);
   return card(t, 166, body, 'Links');
 }
 
