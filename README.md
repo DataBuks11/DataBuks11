@@ -1,39 +1,45 @@
-# DataBuks
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/header-light.svg">
+  <img alt="DataBuks — Building AI, software & automation solutions for modern businesses" src="assets/cards/header-dark.svg" width="840">
+</picture>
 
-**Building AI, software & automation solutions for modern businesses** · Nagpur, India
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/about-light.svg">
+  <img alt="About DataBuks" src="assets/cards/about-dark.svg" width="840">
+</picture>
 
-## Who we are
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/services-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/services-light.svg">
+  <img alt="What DataBuks does" src="assets/cards/services-dark.svg" width="840">
+</picture>
 
-DataBuks is an AI and software studio that designs, builds, and ships production systems for businesses — from AI agents and voice products to backend platforms, automation, and client software. We work end to end: product thinking, engineering, deployment, and iteration after launch.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/stats-light.svg">
+  <img alt="DataBuks stats" src="assets/cards/stats-dark.svg" width="840">
+</picture>
 
-The team is led by **Piyush Junghare**, Technical Lead and final-year B.Tech Cybersecurity student at GH Raisoni College of Engineering and Management, Nagpur.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/stack-light.svg">
+  <img alt="Tech stack" src="assets/cards/stack-dark.svg" width="840">
+</picture>
 
-## What we do
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/footer-light.svg">
+  <img alt="Links" src="assets/cards/footer-dark.svg" width="840">
+</picture>
 
-- **AI agents & LLM products** — multi-model routing, tool/function calling, RAG pipelines, and agent workflows wired into real business processes
-- **Voice AI** — real-time voice agents and receptionists in Hindi, Hinglish, and English, with live transcription and interruption handling
-- **Backend & APIs** — FastAPI, Node.js/Express, REST APIs, webhooks, and event-driven services
-- **Data & search** — PostgreSQL, Supabase, and pgvector semantic search over embeddings
-- **Web products** — React/Next.js frontends, dashboards, and SaaS platforms
-- **Automation** — WhatsApp, social, and email workflows, lead intelligence, and operations tooling
-- **Deployment** — Docker, Linux, Railway, and Vercel, with systems built to run in production, not just in demos
+---
 
-## Track record
+**DataBuks** is an AI and software studio in Nagpur, India, led by Piyush Junghare, Technical Lead. We design, build, and ship production systems for businesses — AI agents and LLM products, voice AI in Hindi, Hinglish, and English, backend APIs, semantic search, web products, and automation — end to end, from product thinking to deployment and iteration after launch.
 
-- **25+ projects delivered** across AI agents, backend APIs, semantic search, and client software
-- Production systems shipped for real clients, including multi-tenant SaaS, voice platforms, and operations portals
-- Full-stack ownership: architecture, code, infrastructure, and post-launch support
+**25+ projects delivered** across AI agents, backend APIs, semantic search, and client software.
 
-## Tech stack
+**Tech stack:** TypeScript, Python, React, Next.js, FastAPI, Node.js, PostgreSQL, Supabase, pgvector, Docker.
 
-- **Languages:** TypeScript, JavaScript, Python, SQL
-- **Frontend:** React, Next.js, Tailwind CSS, shadcn/ui
-- **Backend:** FastAPI, Node.js, Express, REST APIs, webhooks, SSE
-- **AI:** LLM APIs (Gemini, Claude, DeepSeek, Kimi), multi-model routing, AI agents, tool/function calling, RAG pipelines, Pipecat voice AI
-- **Data:** PostgreSQL, Supabase, pgvector (embeddings & semantic search)
-- **Engineering:** Docker, Linux, Git/GitHub, Railway, Vercel
-
-## Get in touch
-
-- **Website:** [databuks.org](https://www.databuks.org/home)
-- **LinkedIn:** [linkedin.com/in/piyush-junghare-252b74312](https://www.linkedin.com/in/piyush-junghare-252b74312)
+**Get in touch:** [databuks.org](https://www.databuks.org/home) · [LinkedIn](https://www.linkedin.com/in/piyush-junghare-252b74312)

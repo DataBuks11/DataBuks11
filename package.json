@@ -1,0 +1,1 @@
+{"name":"databuks-profile","private":true,"scripts":{"build":"node scripts/fetch.mjs && node scripts/render.mjs","fetch":"node scripts/fetch.mjs","render":"node scripts/render.mjs"},"type":"module"}
