@@ -27,7 +27,10 @@ ${body}
 `;
 }
 function fade(delay, inner) {
-  return `<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.7s" begin="${delay}s" fill="freeze"/>${inner}</g>`;
+  return `<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.7s" begin="${delay}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" dur="0.7s" begin="${delay}s" fill="freeze"/>${inner}</g>`;
+}
+function cursor(x, y, t, delay = 0) {
+  return `<rect x="${x}" y="${y - 13}" width="9" height="16" fill="${t.ramp[4]}" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.55;0.65" dur="1.1s" begin="${delay}s" repeatCount="indefinite"/></rect>`;
 }
 function title(t, text, y = 42) {
   let squares = '';
@@ -56,15 +59,38 @@ function header(t) {
     }
   });
   // Background squares come from a pattern fill; logo levels sit on top.
-  let body = `<defs><pattern id="bg-squares" width="${step}" height="${step}" patternUnits="userSpaceOnUse"><rect width="${size}" height="${size}" rx="2" fill="${t.ramp[0]}"/></pattern></defs>` +
+  let body = `<defs><pattern id="bg-squares" width="${step}" height="${step}" patternUnits="userSpaceOnUse"><rect width="${size}" height="${size}" rx="2" fill="${t.ramp[0]}"/></pattern>` +
+    `<linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="${t.ramp[4]}" stop-opacity="0"/><stop offset="0.5" stop-color="${t.ramp[4]}" stop-opacity="0.28"/><stop offset="1" stop-color="${t.ramp[4]}" stop-opacity="0"/></linearGradient></defs>` +
     `<rect x="${ox}" y="${oy}" width="${gw}" height="${gh}" fill="url(#bg-squares)" opacity="0"><animate attributeName="opacity" from="0" to="0.55" dur="0.9s" begin="0s" fill="freeze"/></rect>`;
+  // Group runs into vertical buckets so the wordmark lights up in a
+  // left-to-right wave, then keeps shimmering bucket by bucket.
+  const buckets = 16, bucketW = Math.ceil(logo.cols / buckets);
+  const byBucket = Array.from({ length: buckets }, () => []);
   runsByLevel.forEach((runs, level) => {
     if (!runs.length || level === 0) return;
-    const base = level === 0 ? 0.55 : 1;
-    const rects = runs.map(([x, y, len]) =>
-      `<rect x="${x * step}" y="${y * step}" width="${len * step - gap}" height="${size}" rx="2"/>`).join('');
-    body += `<g transform="translate(${ox} ${oy})" fill="${t.ramp[level]}" opacity="0"><animate attributeName="opacity" from="0" to="${base}" dur="0.9s" begin="${level * 0.22}s" fill="freeze"/>${level >= 3 ? `<animate attributeName="opacity" values="${base};0.72;${base}" dur="3.2s" begin="${1.4 + level * 0.3}s" repeatCount="indefinite"/>` : ''}${rects}</g>`;
+    runs.forEach(([x, y, len]) => {
+      // split long runs at bucket boundaries
+      let cx = x, remaining = len;
+      while (remaining > 0) {
+        const b = Math.min(buckets - 1, Math.floor(cx / bucketW));
+        const take = Math.min(remaining, (b + 1) * bucketW - cx);
+        byBucket[b].push(`<rect x="${cx * step}" y="${y * step}" width="${take * step - gap}" height="${size}" rx="2" fill="${t.ramp[level]}"/>`);
+        cx += take; remaining -= take;
+      }
+    });
   });
+  byBucket.forEach((rects, b) => {
+    if (!rects.length) return;
+    const begin = (b * 0.09).toFixed(2);
+    body += `<g transform="translate(${ox} ${oy})" opacity="0">` +
+      `<animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="${begin}s" fill="freeze"/>` +
+      `<animate attributeName="opacity" values="1;0.55;1" dur="2.8s" begin="${(1.8 + b * 0.14).toFixed(2)}s" repeatCount="indefinite"/>` +
+      rects.join('') + `</g>`;
+  });
+  // scanning light sweep across the wordmark, looping
+  body += `<rect x="${ox - 90}" y="${oy - 6}" width="90" height="${gh + 12}" fill="url(#scan)" opacity="0">` +
+    `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="3.6s" begin="2s" repeatCount="indefinite"/>` +
+    `<animate attributeName="x" from="${ox - 90}" to="${ox + gw}" dur="3.6s" begin="2s" repeatCount="indefinite"/></rect>`;
   const ty = oy + gh + 38;
   body += fade(1.0, `<text x="${W / 2}" y="${ty}" text-anchor="middle" font-family="${FONT}" font-size="16" fill="${t.muted}">${esc(config.tagline)}</text>`);
   body += fade(1.2, `<text x="${W / 2}" y="${ty + 26}" text-anchor="middle" font-family="${FONT}" font-size="13" fill="${t.ramp[4]}">${config.projectsDelivered}+ projects delivered</text>`);
@@ -78,7 +104,7 @@ function about(t) {
   // branch line of squares
   let line = '';
   for (let y = y0 - 8; y <= y0 + dy * (config.about.length - 1) + 4; y += 14) {
-    line += `<rect x="${x - 5}" y="${y}" width="10" height="10" rx="2" fill="${t.ramp[1]}"/>`;
+    line += `<rect x="${x - 5}" y="${y}" width="10" height="10" rx="2" fill="${t.ramp[1]}"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" begin="${((y - y0) / 14 * 0.12).toFixed(2)}s" repeatCount="indefinite"/></rect>`;
   }
   body += fade(0.2, line);
   config.about.forEach((lineText, i) => {
@@ -89,6 +115,8 @@ function about(t) {
       `<text x="${x + 26}" y="${y}" font-family="${FONT}" font-size="15" fill="${t.muted}">${hash}</text>` +
       `<text x="${x + 116}" y="${y}" font-family="${FONT}" font-size="16" fill="${t.text}">${esc(lineText)}</text>`);
   });
+  const lastY = y0 + (config.about.length - 1) * dy;
+  body += cursor(x + 116 + config.about[config.about.length - 1].length * 9.6 + 8, lastY, t, 1.6);
   return card(t, y0 + dy * config.about.length + 22, body, 'About DataBuks');
 }
 
@@ -105,7 +133,7 @@ function services(t) {
       pattern += `<rect x="${cx + 16 + c * 15}" y="${cy + 16 + r * 15}" width="11" height="11" rx="2" fill="${t.ramp[level]}"><animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="${(i + r + c) * 0.16}s" repeatCount="indefinite"/></rect>`;
     }
     body += fade(0.25 + i * 0.15,
-      `<rect x="${cx}" y="${cy}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${t.border}"/>${pattern}` +
+      `<rect x="${cx}" y="${cy}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${t.border}"><animate attributeName="stroke" values="${t.border};${t.ramp[2]};${t.border}" dur="3.4s" begin="${i * 0.3}s" repeatCount="indefinite"/></rect>${pattern}` +
       `<text x="${cx + 16}" y="${cy + bh - 30}" font-family="${FONT}" font-size="${svc.title.length > 24 ? 13 : svc.title.length > 19 ? 14.5 : 16}" font-weight="bold" fill="${t.text}">${esc(svc.title)}</text>` +
       `<text x="${cx + 16}" y="${cy + bh - 11}" font-family="${FONT}" font-size="12" fill="${t.muted}">${esc(svc.sub)}</text>`);
   });
@@ -117,28 +145,39 @@ function services(t) {
 function stats(t) {
   let body = title(t, 'stats');
   const items = [
-    { value: `${config.projectsDelivered}+`, num: config.projectsDelivered, label: 'projects delivered' },
-    { value: config.yearsExperience, num: 6, label: 'years of experience' },
-    { value: 'AI', num: 18, label: 'native infrastructure' },
-    { value: String(data.publicRepos), num: data.publicRepos, label: 'public repos' },
+    { value: `${config.projectsDelivered}+`, visual: 8, label: 'projects delivered' },
+    { value: config.yearsExperience, visual: 5, label: 'years of experience' },
+    { value: 'AI', visual: 9, label: 'native infrastructure' },
+    { value: String(data.contributions ?? 987), visual: 10, label: 'contributions' },
+    { value: String(data.publicRepos), visual: 6, label: 'public repos' },
   ];
-  const maxNum = Math.max(...items.map((i) => i.num), 1);
-  const baseY = 216, colW = (W - 56) / items.length;
+  const baseY = 226, colW = (W - 56) / items.length;
+  // baseline of squares
+  let base = '';
+  for (let x = 28; x < W - 40; x += 16) {
+    base += `<rect x="${x}" y="${baseY + 4}" width="11" height="11" rx="2" fill="${t.ramp[1]}"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="${((x - 28) / 16 * 0.07).toFixed(2)}s" repeatCount="indefinite"/></rect>`;
+  }
+  body += base;
   items.forEach((item, i) => {
     const cx = 28 + colW * i + colW / 2;
-    const levels = Math.max(1, Math.round(9 * Math.sqrt(item.num / maxNum)));
+    const levels = item.visual;
     let tower = '';
     for (let l = 0; l < levels; l++) {
-      const level = Math.min(4, 1 + Math.floor((l / 9) * 4));
+      const level = Math.min(4, 1 + Math.floor((l / 10) * 4));
       const y = baseY - (l + 1) * 15;
-      tower += `<rect x="${cx - 26}" y="${y}" width="52" height="11" rx="2" fill="${t.ramp[level]}" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.35s" begin="${0.3 + i * 0.15 + l * 0.09}s" fill="freeze"/></rect>`;
+      const begin = (0.3 + i * 0.16 + l * 0.08).toFixed(2);
+      tower += `<rect x="${cx - 26}" y="${y}" width="52" height="11" rx="2" fill="${t.ramp[level]}" opacity="0">` +
+        `<animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="${begin}s" fill="freeze"/>` +
+        `<animate attributeName="y" values="${y + 14};${y - 3};${y}" keyTimes="0;0.7;1" dur="0.45s" begin="${begin}s" fill="freeze"/>` +
+        (l === levels - 1 ? `<animate attributeName="opacity" values="1;0.55;1" dur="2s" begin="${(1.6 + i * 0.25).toFixed(2)}s" repeatCount="indefinite"/>` : '') +
+        `</rect>`;
     }
     body += tower;
-    body += fade(0.5 + i * 0.15,
+    body += fade(0.6 + i * 0.16,
       `<text x="${cx}" y="${baseY - levels * 15 - 14}" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="bold" fill="${t.text}">${esc(item.value)}</text>` +
-      `<text x="${cx}" y="${baseY + 26}" text-anchor="middle" font-family="${FONT}" font-size="13" fill="${t.muted}">${esc(item.label)}</text>`);
+      `<text x="${cx}" y="${baseY + 38}" text-anchor="middle" font-family="${FONT}" font-size="13" fill="${t.muted}">${esc(item.label)}</text>`);
   });
-  return card(t, baseY + 52, body, 'DataBuks stats');
+  return card(t, baseY + 64, body, 'DataBuks stats');
 }
 
 // ---------- Tech stack blocks ----------
@@ -153,7 +192,7 @@ function stack(t) {
       dots += `<rect x="${cx + 14 + c * 15}" y="${cy + 13}" width="11" height="11" rx="2" fill="${t.ramp[level]}"><animate attributeName="opacity" values="1;0.4;1" dur="2.4s" begin="${(i + c) * 0.14}s" repeatCount="indefinite"/></rect>`;
     }
     body += fade(0.2 + i * 0.1,
-      `<rect x="${cx}" y="${cy}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${t.border}"/>${dots}` +
+      `<rect x="${cx}" y="${cy}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="${t.border}"><animate attributeName="stroke" values="${t.border};${t.ramp[2]};${t.border}" dur="3s" begin="${i * 0.25}s" repeatCount="indefinite"/></rect>${dots}` +
       `<text x="${cx + 14}" y="${cy + bh - 14}" font-family="${FONT}" font-size="${name.length > 22 ? 13.5 : 15}" font-weight="bold" fill="${t.text}">${esc(name)}</text>`);
   });
   const rows = Math.ceil(config.stack.length / perRow);
@@ -171,10 +210,11 @@ function footer(t) {
   let bar = '';
   for (let i = 0; i < n; i++) {
     const level = 1 + Math.floor((i / n) * 4);
-    bar += `<rect x="${28 + i * (bw + 4)}" y="100" width="${bw}" height="12" rx="2" fill="${t.ramp[Math.min(4, level)]}" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="${0.6 + i * 0.045}s" fill="freeze"/></rect>`;
+    bar += `<rect x="${28 + i * (bw + 4)}" y="100" width="${bw}" height="12" rx="2" fill="${t.ramp[Math.min(4, level)]}" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="${0.6 + i * 0.045}s" fill="freeze"/><animate attributeName="opacity" values="1;0.45;1" dur="2.4s" begin="${(2.6 + i * 0.06).toFixed(2)}s" repeatCount="indefinite"/></rect>`;
   }
   body += bar;
   body += fade(2.4, `<text x="28" y="140" font-family="${FONT}" font-size="14" fill="${t.text}">Everything up-to-date</text>`);
+  body += cursor(28 + 21 * 8.4 + 6, 140, t, 2.8);
   body += fade(2.6, `<text x="${W - 28}" y="140" text-anchor="end" font-family="${FONT}" font-size="11" fill="${t.muted}">${esc(config.footerNote)}</text>`);
   return card(t, 166, body, 'Links');
 }

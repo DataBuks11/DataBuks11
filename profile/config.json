@@ -11,15 +11,42 @@
     "End to end: product, engineering, deployment"
   ],
   "services": [
-    { "title": "AI Orchestration Layer", "sub": "multi-model routing & tools" },
-    { "title": "RAG Pipelines", "sub": "retrieval & grounding" },
-    { "title": "Industry-Ready Automations", "sub": "workflows that run in production" },
-    { "title": "Conceptual Products", "sub": "from idea to working product" },
-    { "title": "Web & Mobile Products", "sub": "products people actually use" },
-    { "title": "JEPA", "sub": "joint-embedding world models" },
-    { "title": "Anti-Hallucination Architecture", "sub": "guardrails & verification" },
-    { "title": "AI Agents", "sub": "LLM products & workflows" },
-    { "title": "Voice AI", "sub": "Hindi · Hinglish · English" }
+    {
+      "title": "AI Orchestration Layer",
+      "sub": "multi-model routing & tools"
+    },
+    {
+      "title": "RAG Pipelines",
+      "sub": "retrieval & grounding"
+    },
+    {
+      "title": "Industry-Ready Automations",
+      "sub": "workflows that run in production"
+    },
+    {
+      "title": "Conceptual Products",
+      "sub": "from idea to working product"
+    },
+    {
+      "title": "Web & Mobile Products",
+      "sub": "products people actually use"
+    },
+    {
+      "title": "JEPA",
+      "sub": "joint-embedding world models"
+    },
+    {
+      "title": "Anti-Hallucination Architecture",
+      "sub": "guardrails & verification"
+    },
+    {
+      "title": "AI Agents",
+      "sub": "LLM products & workflows"
+    },
+    {
+      "title": "Voice AI",
+      "sub": "Hindi \u00b7 Hinglish \u00b7 English"
+    }
   ],
   "stack": [
     "Multiple Languages",
@@ -27,11 +54,19 @@
     "LLM APIs",
     "APIs & Integrations",
     "Cloud & Docker",
-    "Databases & Vector Search"
+    "Databases",
+    "Custom Memory DB",
+    "Vector Search"
   ],
   "footerNote": "Led by Piyush Junghare, Technical Lead",
   "links": [
-    { "label": "databuks.org", "url": "https://www.databuks.org/home" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/piyush-junghare-252b74312" }
+    {
+      "label": "databuks.org",
+      "url": "https://www.databuks.org/home"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/piyush-junghare-252b74312"
+    }
   ]
 }

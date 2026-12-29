@@ -14,6 +14,6 @@
 
 **DataBuks** is an AI and software studio building production systems for modern businesses — AI orchestration, RAG pipelines, voice AI, conceptual, web and mobile products, and industry-ready automations, with JEPA and anti-hallucination architecture at the core. We work across multiple languages and frameworks, end to end from concept to deployment and iteration after launch.
 
-**25+ projects delivered** · **1+ years of experience** · AI-native infrastructure.
+**25+ projects delivered** · **1+ years of experience** · **987 contributions** · AI-native infrastructure.
 
 **Get in touch:** [databuks.org](https://www.databuks.org/home) · [LinkedIn](https://www.linkedin.com/in/piyush-junghare-252b74312)
